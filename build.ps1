@@ -17,12 +17,12 @@ if (-not $installation) { throw 'Visual Studio C++ x64 build tools not found.' }
 $vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvars64.bat'
 $dll = Join-Path $output 'labyrinth-depth3.dll'
 $test = Join-Path $output 'test-depth3.exe'
-$common = '/nologo /std:c++17 /O2 /W4 /WX /MT /EHsc /DUNICODE /D_UNICODE'
+$common = '/nologo /std:c++17 /O2 /W4 /WX /MT /EHsc /DUNICODE /D_UNICODE /Brepro'
 $script = @"
 @echo off
 call "$vcvars" >nul
 if errorlevel 1 exit /b 1
-cl $common /I"$output" /LD "$source/depth3.cpp" /Fo"$output/depth3.obj" /Fd"$output/depth3.pdb" /link /OUT:"$dll" /IMPLIB:"$output/depth3.lib" /DYNAMICBASE /NXCOMPAT bcrypt.lib wtsapi32.lib
+cl $common /I"$output" /LD "$source/depth3.cpp" /Fo"$output/depth3.obj" /Fd"$output/depth3.pdb" /link /OUT:"$dll" /IMPLIB:"$output/depth3.lib" /DYNAMICBASE /NXCOMPAT /Brepro bcrypt.lib wtsapi32.lib
 if errorlevel 1 exit /b 1
 cl $common /I"$output" "$source/test_depth3.cpp" /Fo"$output/test-depth3.obj" /Fe"$test" /Fd"$output/test-depth3.pdb" /link /DYNAMICBASE /NXCOMPAT bcrypt.lib
 if errorlevel 1 exit /b 1

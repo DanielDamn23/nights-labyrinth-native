@@ -53,3 +53,13 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -GameDir "C:\Program Files (x
 own `nightreign.exe` and writes them to `build\depth3_version.h`, so no game code is stored in this
 repository. The build then compiles `build\labyrinth-depth3.dll` and runs the integration test
 `test-depth3.exe` against it.
+
+The build is reproducible (`/Brepro`), so the DLL you build is byte-identical to the released one:
+
+| Release | `labyrinth-depth3.dll` SHA-256 |
+|---|---|
+| 0.1.0 | `717b88f4c48a70b55bd6527fee0a19d719509af6a9dcec3c98611e3f3b277575` |
+
+```powershell
+Get-FileHash build\labyrinth-depth3.dll
+```
