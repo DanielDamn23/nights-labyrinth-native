@@ -1,0 +1,21 @@
+profileVersion = "v1"
+savefile = "NR0000.nlab"
+start_online = false
+
+[[supports]]
+game = "nightreign"
+
+[[packages]]
+id = "labyrinth-mode"
+path = '../mod'
+
+# Paths are relative to this file in .\system. Seamless Co-op is NOT included:
+# "Start Night's Labyrinth.bat" copies your own installation into .\SeamlessCoop (next to this file) on the first start.
+[[natives]]
+path = 'SeamlessCoop/nrsc.dll'
+load_early = true
+
+[[natives]]
+path = 'native/labyrinth-depth3.dll'
+load_early = true
+initializer = { function = "labyrinth_depth3_initialize" }
